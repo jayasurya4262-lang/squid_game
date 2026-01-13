@@ -8,7 +8,7 @@ This is my first simple **React.js** project with a basic **Backend (Express.js)
 ## 📸 Project Screenshots
 
 ### 🏠 Home Page
-![Home](./screenshot/home.png)
+![Home](./home.png)
 
 ---
 
@@ -53,7 +53,7 @@ Your app will run on [http://localhost:3000](http://localhost:3000)
 ---
 ## ✅ Author
 
-Created by [JAYASURYA-KK](https://github.com/)  
+Created by [suryadraco](https://github.com/suryadraco)  
 ❤️ First simple React + Node.js + MongoDB project.
 
 ---
