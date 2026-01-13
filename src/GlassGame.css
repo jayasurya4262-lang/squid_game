@@ -1,0 +1,349 @@
+/* Main layout with gradient background */
+.game-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 200px);
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  overflow: hidden;
+  position: relative;
+  padding: 20px;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Left and Right Images */
+.game-left-image,
+.game-right-image {
+  flex: 1;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.game-left-image img,
+.game-right-image img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+  border-radius: 20px;
+}
+
+/* Center Game Container */
+.game-container {
+  flex: 1;
+  max-width: 500px;
+  padding: 40px;
+  background: linear-gradient(145deg, rgba(0, 0, 0, 0.9), rgba(20, 20, 40, 0.95));
+  border-radius: 30px;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 50px rgba(0, 255, 0, 0.2),
+    inset 0 0 30px rgba(0, 255, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  color: white;
+  border: 2px solid rgba(0, 255, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.game-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(0, 255, 0, 0.1),
+    transparent
+  );
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* Game Header */
+.game-header {
+  text-align: center;
+  z-index: 1;
+}
+
+.text1 {
+  font-size: 28px;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ffcc00, #ff6b00, #ffcc00);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textGradient 3s ease infinite;
+  text-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+  margin-bottom: 10px;
+}
+
+@keyframes textGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.status-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #00ff00;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+}
+
+/* Game Board */
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 1;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 15px;
+}
+
+/* Glass Buttons with Enhanced Styling */
+.glass {
+  width: 140px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 
+    0 8px 32px 0 rgba(31, 38, 135, 0.37),
+    inset 0 0 20px rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.glass:hover::before {
+  left: 100%;
+}
+
+/* Active glass (current row) */
+.glass.active {
+  border: 2px solid rgba(0, 255, 0, 0.8);
+  box-shadow: 
+    0 0 30px rgba(0, 255, 0, 0.5),
+    inset 0 0 20px rgba(0, 255, 0, 0.2);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 30px rgba(0, 255, 0, 0.5),
+      inset 0 0 20px rgba(0, 255, 0, 0.2);
+  }
+  50% {
+    box-shadow: 
+      0 0 50px rgba(0, 255, 0, 0.8),
+      inset 0 0 30px rgba(0, 255, 0, 0.4);
+  }
+}
+
+/* Safe glass (correct choice) */
+.glass.safe {
+  background: rgba(0, 255, 0, 0.3);
+  border: 2px solid rgba(0, 255, 0, 0.8);
+  box-shadow: 
+    0 0 40px rgba(0, 255, 0, 0.6),
+    inset 0 0 25px rgba(0, 255, 0, 0.3);
+}
+
+/* Broken glass (wrong choice) */
+.glass.broken {
+  background: rgba(255, 0, 0, 0.3);
+  border: 2px solid rgba(255, 0, 0, 0.8);
+  box-shadow: 
+    0 0 40px rgba(255, 0, 0, 0.6),
+    inset 0 0 25px rgba(255, 0, 0, 0.3);
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px) rotate(-5deg); }
+  75% { transform: translateX(10px) rotate(5deg); }
+}
+
+/* Disabled buttons */
+.glass:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: scale(0.98);
+}
+
+.glass:disabled:not(.safe):not(.broken) {
+  background: rgba(100, 100, 100, 0.2);
+}
+
+/* Win/Lose Message */
+.result {
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 20px;
+  z-index: 10;
+  position: relative;
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.result h2 {
+  margin: 0 0 20px 0;
+  font-size: 2.5rem;
+}
+
+.win {
+  color: #00ff00;
+  background: rgba(0, 255, 0, 0.1);
+  border: 2px solid rgba(0, 255, 0, 0.5);
+  box-shadow: 0 0 50px rgba(0, 255, 0, 0.5);
+  text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+}
+
+.lost {
+  color: #ff0000;
+  background: rgba(255, 0, 0, 0.1);
+  border: 2px solid rgba(255, 0, 0, 0.5);
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+}
+
+/* Reset Button */
+.reset {
+  margin-top: 20px;
+  padding: 15px 35px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reset:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+  transform: translateY(-2px);
+}
+
+.reset:active {
+  transform: translateY(0);
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+  .game-page {
+    flex-direction: column;
+    padding: 10px;
+    min-height: calc(100vh - 150px);
+  }
+
+  .game-left-image,
+  .game-right-image {
+    display: none;
+  }
+
+  .game-container {
+    margin: 0;
+    max-width: 100%;
+    padding: 25px;
+    border-radius: 20px;
+  }
+
+  .glass {
+    width: 110px;
+    height: 60px;
+  }
+
+  .row {
+    gap: 15px;
+  }
+
+  .text1 {
+    font-size: 22px;
+  }
+
+  .result h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Additional animations for glass breaking effect */
+@keyframes glassBreak {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.glass.broken {
+  animation: glassBreak 0.6s ease-out forwards;
+}
